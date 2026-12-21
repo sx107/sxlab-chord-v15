@@ -88,9 +88,9 @@ void synth_chord_process() {
 	int32_t finePitch = _synth_knob[ADC_FINE_PITCH] + lfoValue[LFO_TGT_FINE] + (_synth_cc[SYNTH_CC_FINE] << 5);
 	if(finePitch < 0) {finePitch = 0;}
 	else if(finePitch > 4095) {finePitch = 4095;}
-	uint16_t lut_fine_low = fine_lut[finePitch >> 4];
-	uint16_t lut_fine_high = fine_lut[(finePitch >> 4) + 1];
-	uint16_t fp_ready = lut_fine_low + ((lut_fine_low - lut_fine_high) * (finePitch & 0b1111) >> 4);
+	uint32_t lut_fine_low = fine_lut[finePitch >> 4];
+	uint32_t lut_fine_high = fine_lut[(finePitch >> 4) + 1];
+	uint32_t fp_ready = lut_fine_low + (((lut_fine_high - lut_fine_low) * (finePitch & 0b1111)) >> 4);
 	basePitch = basePitch * fp_ready >> 14;
 
 	//Coarse
@@ -103,13 +103,13 @@ void synth_chord_process() {
 
 
 	//Pitchbend
-	finePitch = _synth_pb >> 2;
-	if(finePitch < 0) {finePitch = 0;}
-	else if(finePitch > 4095) {finePitch = 4095;}
-	lut_fine_low = pitchbend_lut[finePitch >> 4];
-	lut_fine_high = pitchbend_lut[(finePitch >> 4) + 1];
-	fp_ready = lut_fine_low + ((lut_fine_low - lut_fine_high) * (finePitch & 0b1111) >> 4);
-	basePitch = basePitch * fp_ready >> 14;
+	uint32_t pb12 = _synth_pb >> 2;
+	if(pb12 < 0) {pb12 = 0;}
+	else if(pb12 > 4095) {pb12 = 4095;}
+	uint32_t lut_pb_low = pitchbend_lut[pb12 >> 4];
+	uint32_t lut_pb_high = pitchbend_lut[(pb12 >> 4) + 1];
+	uint32_t pb_ready = lut_pb_low + (((lut_pb_high - lut_pb_low) * (pb12 & 0b1111)) >> 4);
+	basePitch = basePitch * pb_ready >> 14;
 
 	//Unison
 	int16_t unison = _synth_knob[ADC_UNI] + lfoValue[LFO_TGT_UNI] + (_synth_cc[SYNTH_CC_UNISON] << 5);

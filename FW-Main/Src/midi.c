@@ -9,7 +9,6 @@
 #include <midi.h>
 #include <synth.h>
 #include <synth_defines.h>
-#include <engines/s_arp.h>
 #include <lfo.h>
 
 volatile uint8_t _midi_status = 0x00;
@@ -135,7 +134,7 @@ void _midi_push_note(uint8_t note) {
 	_midi_stack_forwards[note] = 0xFF;
 	_midi_last_note = note;
 
-	if (synth_engine == 2) {synth_arp_update_midi_stack(0xFF);}
+	synth_midi_stack_update();
 }
 
 void _midi_pop_note(uint8_t note) {
@@ -145,7 +144,7 @@ void _midi_pop_note(uint8_t note) {
 		_midi_stack_forwards[note] = 0xFF;
 		if(_midi_last_note != 0xFF) {_midi_stack_forwards[_midi_last_note] = 0xFF;}
 
-		if (synth_engine == 2) {synth_arp_update_midi_stack(0xFF);}
+		synth_midi_stack_update();
 		return;
 	}
 
@@ -159,7 +158,7 @@ void _midi_pop_note(uint8_t note) {
 	_midi_stack_backwards[note] = 0xFF;
 	_midi_stack_forwards[note] = 0xFF;
 
-	if (synth_engine == 2) {synth_arp_update_midi_stack(0xFF);}
+	synth_midi_stack_update();
 }
 
 void midi_stack_clear() {
@@ -213,6 +212,7 @@ void handle_midi_message(uint8_t cmd, uint8_t fb, uint8_t sb) {
 			else if (fb == 77) {synth_set_cc(2, sb);}
 			else if (fb == 78) {synth_set_cc(3, sb);}
 			else if (fb == 79) {synth_set_cc(4, sb);}
+			else if (fb == 80) {synth_set_cc(5, sb);}
 			else if(fb == 123) {midi_stack_clear(); synth_reset_midi();} // CC123: All notes off
 			break;
 		case 0x90:
@@ -235,10 +235,12 @@ void midi_panic() {
 
 void midi_reset() {
 	midi_panic();
+	synth_set_mod(0);
 	synth_set_cc(0, 0);
 	synth_set_cc(1, 0);
 	synth_set_cc(2, 0);
 	synth_set_cc(3, 0);
 	synth_set_cc(4, 0);
+	synth_set_cc(5, 0);
 }
 

@@ -20,7 +20,7 @@ extern volatile uint16_t _synth_knob[9];
 extern volatile uint16_t _synth_pb;
 extern volatile uint8_t _synth_mod;
 extern volatile uint8_t _synth_last_midi;
-extern volatile uint8_t _synth_cc[5];
+extern volatile uint8_t _synth_cc[6];
 
 extern volatile uint8_t _synth_easter_square;
 extern volatile uint8_t _synth_easter_tuning;
@@ -28,6 +28,7 @@ extern volatile uint8_t _synth_easter_lfohp;
 
 void synth_process();
 void synth_update();
+void synth_midi_stack_update();
 
 void synth_set_engine(uint8_t engine);
 

@@ -34,7 +34,7 @@ volatile uint8_t _synth_midisync = 0;
 volatile uint16_t _synth_pb = 8192;
 volatile uint8_t _synth_mod = 0;
 volatile uint8_t _synth_last_midi = 0xFF;
-volatile uint8_t _synth_cc[5] = {0, 0, 0, 0, 0};
+volatile uint8_t _synth_cc[6] = {0, 0, 0, 0, 0, 0};
 
 volatile uint8_t _synth_easter_square = 0;
 volatile uint8_t _synth_easter_tuning = 0;
@@ -138,6 +138,10 @@ void synth_reset_midi() {
 	}
 	synth_arp_reset_midi();
 	synth_arp_update_midi_stack(0xFF);
+}
+
+void synth_midi_stack_update() {
+	if (synth_engine == 2) {synth_arp_update_midi_stack(0xFF);}
 }
 
 void synth_update() {

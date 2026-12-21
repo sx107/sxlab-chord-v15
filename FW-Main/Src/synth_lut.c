@@ -189,16 +189,6 @@ const uint8_t spread_lut[6][6] =
 		{0, 1, 2, 3, 4, 5}
 	};
 
-const uint8_t fm_index_lut[8][6] =
-{
-	{1, 2, 3, 4, 5, 0},
-	{3, 4, 5, 0xFF, 0xFF, 0xFF},
-	{2, 3, 4, 5, 0xFF, 0xFF},
-	{2, 2, 3, 4, 5, 0xFF},
-	{2, 2, 3, 4, 5, 0xFF},
-	{1, 2, 3, 4, 5, 0xFF}
-};
-
 
 const uint32_t scales_lut[8][6] =
 	{

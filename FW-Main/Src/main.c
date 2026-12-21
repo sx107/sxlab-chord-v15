@@ -31,7 +31,7 @@
 #include <lfo.h>
 #include <string.h>
 
-__attribute__((section(".fwver_section"))) const uint8_t fw_version[] = "FW v1.0 SxLab";
+__attribute__((section(".fwver_section"))) const uint8_t fw_version[] = "FW v1.1 SxLab";
 
 #define EEPROM_SIZE 199
 #define EEPROM_ALIGNED_SIZE 208
@@ -194,9 +194,9 @@ int main(void)
 	}
 
 	// Set synth engine
-	//eeprom_wait_available(1000);
-	//synth_set_engine(eeprom_read8(EEPROM_SYNTH_ENGINE));
-	synth_set_engine(0);
+	eeprom_wait_available(100);
+	synth_set_engine(eeprom_read8(EEPROM_SYNTH_ENGINE));
+	//synth_set_engine(0);
 	synth_set_engine(0xFF);
 	eeprom_wait_available(1000);
 

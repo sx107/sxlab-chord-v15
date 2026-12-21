@@ -204,19 +204,18 @@ void synth_arp_process() {
 	int32_t finePitch = _synth_knob[ADC_FINE_PITCH] + lfoValue[LFO_TGT_FINE] + (_synth_cc[SYNTH_CC_FINE] << 5);
 	if(finePitch < 0) {finePitch = 0;}
 	else if(finePitch > 4095) {finePitch = 4095;}
-	uint16_t lut_fine_low = fine_lut[finePitch >> 4];
-	uint16_t lut_fine_high = fine_lut[(finePitch >> 4) + 1];
-	uint16_t fp_ready = lut_fine_low + ((lut_fine_low - lut_fine_high) * (finePitch & 0b1111) >> 4);
+	uint32_t lut_fine_low = fine_lut[finePitch >> 4];
+	uint32_t lut_fine_high = fine_lut[(finePitch >> 4) + 1];
+	uint32_t fp_ready = lut_fine_low + (((lut_fine_high - lut_fine_low) * (finePitch & 0b1111)) >> 4);
 	//basePitch = basePitch * fp_ready >> 14;
 
 	//Pitchbend
-	int32_t finePB = _synth_pb >> 2;
-	if(finePB < 0) {finePB = 0;}
-	else if(finePB > 4095) {finePB = 4095;}
-	uint16_t lut_pb_low = pitchbend_lut[finePB >> 4];
-	uint16_t lut_pb_high = pitchbend_lut[(finePB >> 4) + 1];
-	uint16_t pb_ready = lut_pb_low + ((lut_pb_low - lut_pb_high) * (finePB & 0b1111) >> 4);
-	//basePitch = basePitch * pb_ready >> 14;
+	uint32_t pb12 = _synth_pb >> 2;
+	if(pb12 < 0) {pb12 = 0;}
+	else if(pb12 > 4095) {pb12 = 4095;}
+	uint32_t lut_pb_low = pitchbend_lut[pb12 >> 4];
+	uint32_t lut_pb_high = pitchbend_lut[(pb12 >> 4) + 1];
+	uint32_t pb_ready = lut_pb_low + (((lut_pb_high - lut_pb_low) * (pb12 & 0b1111)) >> 4);
 
 	uint32_t basePitch = 0;
 	if (_synth_easter_tuning) {
