@@ -22,7 +22,8 @@ All fimware is compiled with Stm32CubeIDE 1.6.1 with -Ofast
 	- **Chord bottom PCB Sch.pdf** - Bottom board schematic (power, output filter/amp, MIDI input)
 - **Compiled/chord-v1.5-bootloader.hex** - Compiled bootloader firmware
 - *FW-Bootloader* - SxLab Chord v1.5 bootloader source code
-- **Compiled/chord-v1.5-fw1.0.hex** - Compiled firmware
+- **Compiled/chord-v1.5-fw1.1.hex** - Compiled firmware v1.1
+- **Compiled/chord-v1.5-fw1.0.hex** - Compiled firmware v1.0
 - *FW-Main* - SxLab Chord v1.5 main firmware source code, main files:
 	- **Inc/main.h** - Common includes
 	- **Inc/main.c** - Main firmware C file
@@ -41,3 +42,5 @@ All fimware is compiled with Stm32CubeIDE 1.6.1 with -Ofast
 	- **Inc/engines/s_chord.h**, **Src/engines/s_chord.c** - Chord v1.0 synth engine
 	- **Inc/engines/s_arp_chord.h**, **Src/engines/s_arp_chord.c** - CWE chord arp engine
 	- **Inc/engines/s_arp.h**, **Src/engines/s_arp.c** - CWE scale arp engine (6-voice MIDI polyphony)
+- *FW-Strings* - Alternative firmware "Strings"
+- **Compiled/alt-strings-fw1.0.hex** - Compiled alternative firmware "Strings"
