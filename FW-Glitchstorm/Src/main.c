@@ -31,7 +31,7 @@
 #include <lfo.h>
 #include <string.h>
 
-__attribute__((section(".fwver_section"))) const uint8_t fw_version[] = "Alt FW STRINGS SxLab";
+__attribute__((section(".fwver_section"))) const uint8_t fw_version[] = "Alt FW Glitchstorm";
 
 #define EEPROM_SIZE 199
 #define EEPROM_ALIGNED_SIZE 208
